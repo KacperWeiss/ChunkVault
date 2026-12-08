@@ -1,0 +1,13 @@
+build/
+out/
+.vs/
+*.user
+.cache/
+compile_commands.json
+.claude/settings.local.json
+# test repositories and vaultd data
+/repo/
+/vault/
+vaultd/vault/
+vaultd/vaultd
+vaultd/vaultd.exe

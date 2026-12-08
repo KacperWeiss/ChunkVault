@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpp:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            preset: vs2022
+            build: debug
+            test: debug
+          - os: ubuntu-latest
+            preset: linux
+            build: linux
+            test: linux
+          - os: ubuntu-latest
+            preset: linux-tsan
+            build: linux-tsan
+            test: linux-tsan
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+      - name: Build
+        run: cmake --build --preset ${{ matrix.build }}
+      - name: Test
+        run: ctest --preset ${{ matrix.test }}
+
+  go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vaultd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: vaultd/go.mod
+      - run: go vet ./...
+      - run: go test -race ./...
