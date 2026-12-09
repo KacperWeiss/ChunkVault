@@ -1,5 +1,7 @@
 # ChunkVault
 
+[![CI](https://github.com/KacperWeiss/ChunkVault/actions/workflows/ci.yml/badge.svg)](https://github.com/KacperWeiss/ChunkVault/actions/workflows/ci.yml)
+
 A small deduplicating, compressed and encrypted backup engine: a **C++17** client with a multithreaded pipeline and a
 storage server written in **Go**. A learning project about the core problems of backup software: moving a lot of data
 fast, safely and in a way that survives crashes.
