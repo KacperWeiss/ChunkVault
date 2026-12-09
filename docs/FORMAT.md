@@ -12,7 +12,10 @@ Change freely during day 1; record changes in DECISIONS.md. All integers are lit
 ```
 
 ## config
+UTF-8 text, `\n` line endings (written in binary mode), one `key=value` per line. Written once by `init`:
+first to `tmp/config.tmp`, then renamed to `config`, so a directory without `config` is not a repository.
 ```
+chunkvault-repository
 format_version=1
 chunk_size=4194304
 compression=zstd
@@ -23,6 +26,14 @@ kdf_memory_kib=65536
 kdf_passes=3
 key_check=<hex: AEAD-sealed known value, proves the password is right>
 ```
+- Line 1 is the fixed marker `chunkvault-repository`; line 2 is `format_version`. Anything else is not a
+  chunkvault repository (e.g. `.git/config`).
+- `format_version`: only `1` is supported; any other value is rejected as an unsupported version.
+- `chunk_size`: bytes, 65536 (64 KiB) to 67108864 (64 MiB); power of two not required.
+- `compression`: `none` or `zstd`. `compression_level`: 1 to 22.
+- `kdf*` and `key_check` are added with encryption (day 4); until then `config` ends at `compression_level`.
+- Strict parsing: unknown key, duplicate key, missing required key, spaces around `=`, empty value, trailing
+  characters after a number and `\r\n` line endings are all errors.
 
 ## Chunk object
 | Offset | Size | Field |
