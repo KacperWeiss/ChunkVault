@@ -11,9 +11,9 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            preset: vs2022
-            build: debug
-            test: debug
+            preset: windows-ci
+            build: windows-ci
+            test: windows-ci
           - os: ubuntu-latest
             preset: linux
             build: linux
@@ -24,7 +24,7 @@ jobs:
             test: linux-tsan
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure
         run: cmake --preset ${{ matrix.preset }}
       - name: Build
@@ -38,8 +38,8 @@ jobs:
       run:
         working-directory: vaultd
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: vaultd/go.mod
       - run: go vet ./...
