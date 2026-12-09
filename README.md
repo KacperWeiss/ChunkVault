@@ -1,4 +1,4 @@
-# chunkvault
+# ChunkVault
 
 A small deduplicating, compressed and encrypted backup engine: a **C++17** client with a multithreaded pipeline and a
 storage server written in **Go**. A learning project about the core problems of backup software: moving a lot of data
