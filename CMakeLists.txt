@@ -31,6 +31,8 @@ include(cmake/Dependencies.cmake)   # zstd, Monocypher
 # Core library: all logic lives here so it can be unit-tested.
 add_library(chunkvault_core
   src/version.cpp
+  src/config.cpp
+  src/repository.cpp
 )
 target_include_directories(chunkvault_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(chunkvault_core

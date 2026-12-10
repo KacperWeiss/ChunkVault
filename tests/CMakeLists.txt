@@ -11,6 +11,9 @@ FetchContent_MakeAvailable(googletest)
 add_executable(chunkvault_tests
   version_test.cpp
   dependencies_test.cpp
+  config_test.cpp
+  repository_test.cpp
+  errors_test.cpp
 )
 target_link_libraries(chunkvault_tests PRIVATE
   chunkvault_core chunkvault_warnings zstd_wrapped monocypher GTest::gtest_main)
